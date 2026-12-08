@@ -224,13 +224,6 @@
   .cn-next b{color:var(--p3);display:block;margin-bottom:5px;font-size:11.5px;
     letter-spacing:.12em;text-transform:uppercase}
   .cn-next b::before{content:"❯ "}
-  .rf-h{margin:16px 0 6px;font-size:11.5px;color:var(--p3);letter-spacing:.12em;text-transform:uppercase}
-  .rf-h:first-child{margin-top:0}
-  .rf-odds{display:grid;grid-template-columns:minmax(92px,auto) 1fr 44px;gap:8px 10px;align-items:center;font-size:12.5px}
-  .rf-odds .bar{height:12px;border-radius:3px;background:var(--grid);overflow:hidden}
-  .rf-odds .bar i{display:block;height:100%;background:var(--o3)}
-  .rf-odds .pct{text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
-  .rf-sub{margin:4px 0 0;font-size:11.5px;color:var(--ink3)}
 
   .note{margin-top:26px;padding:12px 16px;border:1px dashed #2a3a32;border-radius:8px;
     color:var(--ink2);font-size:12px;background:var(--crt)}
@@ -295,7 +288,7 @@
     <span class="brand"><b>jihwan</b>-marathon.sh<span class="cur" aria-hidden="true"></span></span>
     <nav class="nav" aria-label="섹션 이동">
       <a href="#pp-wrap">페이스</a><a href="#perf">퍼포먼스</a><a href="#load">로드</a><a href="#mileage">마일리지</a>
-      <a href="#recovery">회복</a><a href="#strength">근력</a><a href="#acts-sec">활동</a><a href="#coach">코치</a><a href="#race">대회</a>
+      <a href="#recovery">회복</a><a href="#strength">근력</a><a href="#acts-sec">활동</a><a href="#coach">코치</a>
     </nav>
   </header>
 
@@ -510,32 +503,6 @@
         <p class="verdict" id="cn-verdict"></p>
         <div id="cn-items"></div>
         <div class="cn-next" id="cn-next"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="race">
-    <h2><span id="rf-title">대회 예상</span><span class="n">08 / RACE</span></h2>
-    <div class="grid">
-      <div class="panel">
-        <p class="cap" id="rf-stamp"></p>
-        <p class="verdict" id="rf-verdict"></p>
-        <h3 class="rf-h" id="rf-h-pace">레이스 페이스 플랜</h3>
-        <table id="rf-pace"><thead><tr><th>구간</th><th class="num" id="rf-h-pcol">페이스</th><th id="rf-h-ncol">기준</th></tr></thead><tbody></tbody></table>
-        <p class="rf-sub" id="rf-watch"></p>
-      </div>
-      <div class="panel">
-        <h3 class="rf-h" id="rf-h-odds">결과별 가능성 (코치 추정)</h3>
-        <div class="rf-odds" id="rf-odds"></div>
-        <p class="rf-sub" id="rf-odds-note"></p>
-        <h3 class="rf-h" id="rf-h-basis">근거 — 최근 기록의 풀코스 환산</h3>
-        <table id="rf-basis"><thead><tr><th>근거</th><th class="num">환산</th></tr></thead><tbody></tbody></table>
-      </div>
-    </div>
-    <div class="grid one" style="margin-top:14px">
-      <div class="panel">
-        <div id="rf-items"></div>
-        <div class="cn-next" id="rf-next"></div>
       </div>
     </div>
   </section>
@@ -897,48 +864,6 @@ const DATA = {
     next: "오늘(12/8): 클럽 인터벌 강등 — 이지 45분 @5:20–5:50, 심박 138 이하. 클럽에 나가면 워밍업 조깅만. 근력 없음. 22:30 전 취침. 수(12/9): 회복 조깅 30분 @6:00–6:30 또는 휴식. 목(12/10): 클럽 역치는 아침 준비도 50 · HRV 53 · 안정시 심박 48로 판정, 템포 제안 4:44. 토(12/12): 거리주 18km @5:20–5:40, 심박 142 이하 — 목요일 역치를 포기해서라도 지킨다.",
   },
 
-  // 3:09 로드맵 — 관문·가능성(코치 추정). 2026-11-13 목표 sub-3 → 3:09 조정
-  raceForecast: {
-    updated: "2026-11-13",
-    labels: { title:"3:09 로드맵", nav:"로드맵", pace:"관문 — 기록으로 궤도를 판정한다", paceCol:"기준", noteCol:"의미 · 못 넘으면",
-              odds:"2027 가을 결과 가능성 (코치 추정)", basis:"현재 → 3:09에 필요한 몸", decision:"이번 주 할 일",
-              stampNote:"레이스 날짜는 가정(11월 첫째 일요일)" },
-    verdict: "목표를 3:09(목표 MP 4:27 · 평균 4:29 이내)로 조정했다. PR 3:17:27에서 8분 27초, km당 12초다. 겨울(베이스)에 볼륨과 근력을 깔고, 봄에 10K를 41:00까지, 여름에 역치를 4:08–4:10까지 올리고, 9~10월에 4:27–4:29를 35km 후반까지 늘린다. sub-3보다 현실적인 폭이라 관문을 넘을 때마다 여유가 생긴다. 지금 할 일은 회복을 끝내고 건강하게 베이스 블록에 들어가는 것이다.",
-    pacePlan: [
-      {seg:"1/30 G1",  pace:"10K 42:00", note:"베이스 블록 결과. 지금 PR 42:57. 못 넘으면 스피드·역치 블록을 2주 늘린다"},
-      {seg:"4/24 G2",  pace:"10K 41:00", note:"3:09에 필요한 속도 확보. 40:30 이하면 목표를 3:05로 올리는 것을 검토"},
-      {seg:"5/29 G3",  pace:"하프 1:31", note:"1:33을 넘으면 가을 목표를 3:12로 조정"},
-      {seg:"8/28 G4",  pace:"역치 4:08–4:10", note:"Garmin LT 또는 30분 TT. 지금 4:15 @LTHR 161"},
-      {seg:"9/25 G5",  pace:"하프 1:29–1:30", note:"레이스 블록 중간 점검"},
-      {seg:"10/23 G6", pace:"35km 후반 15km @4:27", note:"HR 155 이하·보폭 유지면 레이스 페이스 4:27–4:28 확정. 못 넘으면 4:30–4:31(3:10~3:11)"},
-    ],
-    watchNote: "3:09 레이스의 정의: 4:29 이븐을 42km 내내 지킨다. 그러려면 35km 거리주 후반 15km를 4:27에 HR 155 이하로, 보폭은 첫 10km 대비 3cm 넘게 줄지 않게 달릴 수 있어야 한다. 11/1 레이스에서는 첫 20km 114cm에서 36km 이후 104cm로 10cm 줄었다. 대회 날짜 2027-11-07은 가정값이다.",
-    odds: [
-      {k:"3:09 미만",   p:45},
-      {k:"3:09–3:12",   p:30},
-      {k:"3:12–3:17",   p:18},
-      {k:"3:17 이상",   p:7},
-    ],
-    oddsNote: "모형이 아니라 코치 판단이다. 지난 시즌은 7월 예측 3:22에서 결과 3:17:27로 약 5분을 줄였는데, 근력과 장거리 후반 훈련이 비어 있었다. 이번에는 1년이 있고 Garmin 예측은 이미 3:15:19다. 30km 이후를 지키는 다리만 만들면 3:09는 충분히 닿는 거리다. 가장 큰 위험은 부상과 과훈련이고, 이번 주 회복 경고가 그 신호다. G2(10K 41:00)를 넘으면 3:09 미만 가능성을 60%로 올린다.",
-    basis: [
-      {k:"10K",                       v:"42:57 → 41:00"},
-      {k:"하프",                      v:"1:35:17 → 1:30"},
-      {k:"역치 페이스 (LTHR 161)",    v:"4:15 → 4:08–4:10"},
-      {k:"VO₂max",                    v:"55.9 → 57+"},
-      {k:"Garmin 풀 예측",            v:"3:13:47 → 3:07"},
-      {k:"장거리 후반 페이스",         v:"5:03(36km~) → 4:27"},
-      {k:"하체 근력 세트/주",          v:"1 → 6"},
-    ],
-    items: [
-      { t:"warn", h:"핵심 레버 1 — 30km 이후를 지키는 다리",
-        b:"3:09에서 가장 큰 숙제는 속도가 아니라 후반이다. 11/1 레이스의 전반 20km는 4:30, 목표 MP 4:29와 거의 같았다. 무너진 건 그다음이다. 22~31km는 파워가 1%만 줄었는데 속도는 3.3% 떨어졌고(접지 219 → 225ms), 36km 이후에는 파워 9% 감소와 보폭 114 → 104cm가 겹쳐 5:03까지 밀렸다. 하체 근력 주 6세트, 카프·플라이오, 90분 넘는 거리주마다 젤 섭취 훈련, 거리주 후반 MP가 처방이다." },
-      { t:"warn", h:"핵심 레버 2 — 역치를 5~7초 올린다",
-        b:"통상 마라톤 페이스는 역치보다 15~25초 느리다. 역치 4:15인 지금 적정 MP는 4:30~4:40이다. 4:29를 여유 있게 가려면 역치가 4:08–4:10이어야 한다. 목요일 템포(4:13–4:18, HR 161 이하)를 시즌 내내 지키면 닿는 폭이다." },
-      { t:"good", h:"이미 가진 것 — 전반 20km는 이미 목표 페이스",
-        b:"11/1 전반 20km 1:29:56(4:30 @HR153), 10/17 10km 42:57 PR, 11/11 트랙 4.77km @4:13 HR144. 9월 338.7km, 10월 269.1km를 부상 없이 소화했다. 3:09는 새 속도를 만드는 목표가 아니라, 이미 있는 속도를 42km까지 늘리는 목표다." },
-    ],
-    decision: "11/13~11/14 완전 휴식(걷기 30분까지). 재개 조건: 아침 준비도 50 이상 + HRV 51 이상 + 안정시 심박 48 이하. 채운 첫날 회복 조깅 30분 @6:00–6:30, HR 130 이하. 이틀 연속 채우면 베이스 블록 시작(빨라도 11/17). 베이스 첫 2주는 이지 5:20–5:50만, 3주차부터 파틀렉(on 4:05–4:20) 주 1회를 넣는다. G1(1/30 10K 42:00)까지 날짜는 그대로 둔다.",
-  },
 };
 
 /* ══════════════════════════ 렌더 ══════════════════════════ */
@@ -1525,29 +1450,6 @@ document.querySelectorAll(".scroll").forEach(el=>{
   $("#cn-items").innerHTML = c.items.map(i=>
     `<div class="cn"><i style="background:var(--${i.t})"></i><div><b>${esc(i.h)}</b><p>${esc(i.b)}</p></div></div>`).join("");
   $("#cn-next").innerHTML = `<b>다음 행동</b>${esc(c.next)}`;
-})();
-
-/* ── 대회 예상 · 결과 · 로드맵 (raceForecast, 제목은 labels로) ── */
-(function(){
-  const r = DATA.raceForecast; if(!r){ $("#race").remove(); document.querySelector('a[href="#race"]')?.remove(); return; }
-  $("#rf-stamp").textContent = `${r.updated} 기준 · 목표 ${DATA.goal.time} · 레이스 ${DATA.raceDate}` + (r.labels?.stampNote ? ` · ${r.labels.stampNote}` : "");
-  // 레이스 뒤에는 같은 섹션을 결과 리뷰로 쓴다 — 제목·열 이름은 r.labels로 덮어쓴다
-  const L=r.labels||{};
-  [["#rf-title","title"],["#rf-h-pace","pace"],["#rf-h-pcol","paceCol"],["#rf-h-ncol","noteCol"],["#rf-h-odds","odds"],["#rf-h-basis","basis"]]
-    .forEach(([id,k])=>{ if(L[k]) $(id).textContent=L[k]; });
-  if(L.nav){ const a=document.querySelector('a[href="#race"]'); if(a) a.textContent=L.nav; }
-  $("#rf-verdict").textContent = r.verdict;
-  $("#rf-pace tbody").innerHTML = r.pacePlan.map(x=>
-    `<tr><td style="white-space:nowrap">${esc(x.seg)}</td><td class="num" style="white-space:nowrap">${esc(x.pace)}</td><td style="color:var(--ink2)">${esc(x.note)}</td></tr>`).join("");
-  $("#rf-watch").textContent = r.watchNote||"";
-  $("#rf-odds").innerHTML = r.odds.map(o=>
-    `<span>${esc(o.k)}</span><span class="bar"><i style="width:${Math.max(1,o.p)}%"></i></span><span class="pct">${o.p<5?"~":""}${o.p}%</span>`).join("");
-  $("#rf-odds-note").textContent = r.oddsNote||"";
-  $("#rf-basis tbody").innerHTML = r.basis.map(b=>
-    `<tr><td>${esc(b.k)}</td><td class="num">${esc(b.v)}</td></tr>`).join("");
-  $("#rf-items").innerHTML = r.items.map(i=>
-    `<div class="cn"><i style="background:var(--${i.t})"></i><div><b>${esc(i.h)}</b><p>${esc(i.b)}</p></div></div>`).join("");
-  $("#rf-next").innerHTML = `<b>${esc(L.decision||"판정 기준")}</b>${esc(r.decision)}`;
 })();
 
 /* ── 파생 캡션 (DATA에서 계산 — 하드코딩 금지) ── */
